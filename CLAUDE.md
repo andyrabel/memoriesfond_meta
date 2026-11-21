@@ -195,13 +195,16 @@ There is no test suite or linter configured in this repo.
     (`code`/`error_subcode`/`fbtrace_id`); `ContainerProcessingError` covers
     a container that errors or never finishes processing.
 - `reels.py` — cuts 9:16 promo reels out of the animated read-alouds
-  ("Seasons with Dad", "Finding Granny", "Adopt a Dinosaur" — one `BOOKS`
+  ("Seasons with Dad", "Finding Granny", "Adopt a Dinosaur", "Zac in a Santa
+  Hat" — one `BOOKS`
   entry each, with its own source, size, end card and reels; `archive/video/`,
   gitignored — over GitHub's 100MB limit) into `archive/reels/{id}.mp4`.
   "Adopt a Dinosaur"'s source has karaoke subtitles burned in, so its entry
   sets `pic_h` (crop to the picture above them) and `captions` (the verse
   transcribed with per-line timings, re-rendered as PIL PNG overlays — no
-  `drawtext` in the bundled ffmpeg). The sources are
+  `drawtext` in the bundled ffmpeg). "Zac in a Santa Hat" has its verse hand-lettered into
+  the picture in blocks wider than a 9:16 crop, so its entry sets `window_h`
+  (pan a 4:5 window centred over a blurred fill of the frame instead). The sources are
   ~2.04:1 and 16:9, so each scene has its own
   crop keyframes (window centre as a fraction of source width, smoothstep-
   eased) that pan between characters rather than one fixed centre crop; cuts

@@ -1,13 +1,16 @@
 """
 Cuts short 9:16 promo reels out of the animated picture-book read-alouds
-("Seasons with Dad", "Finding Granny", "Adopt a Dinosaur" — archive/video/,
+("Seasons with Dad", "Finding Granny", "Adopt a Dinosaur", "Zac in a Santa
+Hat" — archive/video/,
 gitignored since the sources run over GitHub's 100MB file limit) and queues
 them as occasional video posts for Facebook + Instagram Reels.
 
 The sources are landscape (2.04:1 and 16:9), so a 9:16 window keeps only a
 quarter to a third of the width. "Adopt a Dinosaur" also has its subtitles
 burned in, so its picture is cropped above them and the lines re-set as
-reel captions. Rather than one fixed centre crop, each
+reel captions; "Zac in a Santa Hat" has its verse lettered into the picture,
+wider than a 9:16 crop, so it pans a 4:5 window over a blurred fill instead
+(window_h). Rather than one fixed centre crop, each
 scene has its own crop keyframes (fraction of source width the window is
 centred on), eased between — a slow pan from one character to the other, the
 way the page would be read.
@@ -258,10 +261,64 @@ AD_REELS = [
     },
 ]
 
+ZS_TAGS = "#ZacInASantaHat #ChristmasReadAloud #ChristianKidsBooks #PictureBook #MemoriesFond"
+ZS_LINK = "https://memoriesfond.com/"
+
+# The verse is hand-lettered into the pictures themselves (not a subtitle
+# strip — nothing to crop off), in blocks that usually sit to one side of the
+# characters. Several blocks run wider than a 9:16 crop (a third of the frame
+# and more), so this book pans a 4:5 window (window_h=1350, 45% of the width)
+# over a blurred fill instead, parking on each block while it's read and
+# panning to the characters in between. The song
+# pages (42.3-71.3, 145.2-184.5) keep the printed verse in frame for singing
+# along. Page cuts: 4.13, 11.3, 14.93, ~22 (dissolve), 28.03, 35.83, 42.27,
+# 71.33, 78.93, 86.93, 93.67, 101.37, 115.47, 123.47, 137.53, 145.23, 184.3
+# (closing title card; the sung "Amen" plays over 185.7-188.8, so the end
+# card starts after it).
+ZS_REELS = [
+    {
+        "id": "zs-reel-zac-arrives",
+        "date": "2026-12-07",
+        "start": 3.9, "end": 28.0,
+        "keys": [(3.9, 0.30), (9.3, 0.30), (11.29, 0.33),
+                 (11.3, 0.30), (12.6, 0.31), (14.2, 0.55), (17.8, 0.55), (19.3, 0.26),
+                 (25.0, 0.26), (26.6, 0.60), (28.0, 0.60)],
+        "message": "🎶 Someone's singing at the door... it's Zac, in a red Santa hat! 🎅 Meet Zac and his caroling crew in the animated read-aloud of \"Zac in a Santa Hat\" by Andrew Abel.\n\n" + ZS_LINK + "\n\n#Caroling " + ZS_TAGS,
+    },
+    {
+        "id": "zs-reel-away-in-a-manger",
+        "date": "2026-12-13",
+        "start": 35.85, "end": 71.2,
+        "keys": [(35.85, 0.30), (38.3, 0.30), (40.0, 0.52), (42.26, 0.52),
+                 (42.27, 0.26), (44.0, 0.28), (46.0, 0.775), (63.2, 0.775), (65.0, 0.26), (71.2, 0.26)],
+        "message": "⭐ \"Away in a manger, no crib for a bed...\" Zac's carol gets stuck in your head in the best way. Sing it with him, from the animated read-aloud of \"Zac in a Santa Hat.\"\n\n" + ZS_LINK + "\n\n#AwayInAManger " + ZS_TAGS,
+    },
+    {
+        "id": "zs-reel-cocoa-and-cake",
+        "date": "2026-12-19",
+        "start": 86.9, "end": 123.3,
+        "keys": [(86.9, 0.55), (91.0, 0.55), (93.0, 0.36), (93.66, 0.36),
+                 (93.67, 0.25), (95.0, 0.25), (97.0, 0.775), (101.36, 0.775),
+                 (101.37, 0.775), (108.5, 0.775), (111.0, 0.42), (115.46, 0.42),
+                 (115.47, 0.25), (120.0, 0.25), (123.3, 0.775)],
+        "message": "☕🎂 Zac's back, his hands are freezing, and there's a Christmas cake waiting for marzipan and icing. Hot cocoa, a slice of cake, and a carol, from the animated \"Zac in a Santa Hat.\"\n\n" + ZS_LINK + "\n\n#ChristmasCake " + ZS_TAGS,
+    },
+    {
+        "id": "zs-reel-sing-along",
+        "date": "2026-12-25",
+        "start": 137.55, "end": 184.5,
+        "keys": [(137.55, 0.225), (140.3, 0.225), (141.9, 0.775), (145.22, 0.775),
+                 (145.23, 0.225), (151.0, 0.225), (153.5, 0.775), (175.6, 0.775), (177.6, 0.42), (184.5, 0.42)],
+        "message": "🎄 Merry Christmas! Zac and his friends gather 'round the fire and around the manger, and want you to join in. Sing \"Away in a Manger\" along with them, from \"Zac in a Santa Hat.\"\n\n" + ZS_LINK + "\n\n#MerryChristmas #SingAlong " + ZS_TAGS,
+    },
+]
+
 # end_card: the title card shown whole (its text is far wider than a 9:16
 # crop), letterboxed over a blurred fill of itself, closing every reel.
 # pic_h (optional): source rows kept from the top, to crop off burned-in
-# subtitles; captions (optional): (start, end, text) re-set over the reel.
+# subtitles; captions (optional): (start, end, text) re-set over the reel;
+# window_h (optional): output height of a wider-than-9:16 panned picture,
+# centred over a blurred fill of the same frame (default: full 1920 height).
 BOOKS = {
     "seasons-with-dad": {
         "title": "Seasons with Dad",
@@ -286,6 +343,14 @@ BOOKS = {
         "end_card": (99.6, 103.8),  # closing title card, music only
         "reels": AD_REELS,
     },
+    "zac-in-a-santa-hat": {
+        "title": "Zac in a Santa Hat",
+        "source": VIDEO_DIR / "Zac in a Santa Hat - Animated v1.mp4",
+        "src_size": (1920, 1080),
+        "window_h": 1350,  # 4:5 picture over a blurred fill: verse blocks run wider than a 9:16 crop
+        "end_card": (188.9, 193.3),  # closing title card after the "Amen", music tail
+        "reels": ZS_REELS,
+    },
 }
 
 CAPTION_DIR = BASE_DIR / "media_cache" / "reel_captions"
@@ -301,11 +366,17 @@ def _pic_h(book: dict) -> int:
     return book.get("pic_h", book["src_size"][1])
 
 
+def _win_h(book: dict) -> int:
+    """Output height of the panned picture: the full 9:16 frame by default,
+    or less (window_h) for a wider window centred on a blurred fill."""
+    return book.get("window_h", OUT_H)
+
+
 def _scaled_w(book: dict) -> int:
-    """Source width once upscaled to the output height *before* cropping, so a
+    """Source width once upscaled to the window height *before* cropping, so a
     slow pan moves in whole output pixels rather than ~1.8px jumps."""
     src_w = book["src_size"][0]
-    return round(src_w * OUT_H / _pic_h(book) / 2) * 2
+    return round(src_w * _win_h(book) / _pic_h(book) / 2) * 2
 
 
 def _caption_font(size: int) -> ImageFont.FreeTypeFont:
@@ -422,10 +493,20 @@ def build_reel(book: dict, reel: dict) -> Path:
     for i, (s, e, _) in enumerate(captions):
         cap_chain += (f"[m{i}][{i + 2}:v]overlay=x=(W-w)/2:y={CAPTION_Y}-h/2:"
                       f"enable='between(t,{s:.2f},{e:.2f})'[m{i + 1}];")
+    win_h = _win_h(book)
+    if win_h == OUT_H:
+        picture = (f"[0:v]crop={book['src_size'][0]}:{_pic_h(book)}:0:0,"
+                   f"scale={scaled_w}:{OUT_H}:flags=lanczos,crop={OUT_W}:{OUT_H}:x='{x_expr}':y=0,"
+                   f"setsar=1,fps=30[m0];")
+    else:
+        # Wider-than-9:16 window over a blurred fill of the same frame, the
+        # way the end card is laid out.
+        picture = (f"[0:v]crop={book['src_size'][0]}:{_pic_h(book)}:0:0,split[p][b];"
+                   f"[b]scale=-2:{OUT_H},crop={OUT_W}:{OUT_H},boxblur=30:2,eq=brightness=-0.08[bg];"
+                   f"[p]scale={scaled_w}:{win_h}:flags=lanczos,crop={OUT_W}:{win_h}:x='{x_expr}':y=0[pic];"
+                   f"[bg][pic]overlay=0:(H-h)/2,setsar=1,fps=30[m0];")
     filtergraph = (
-        f"[0:v]crop={book['src_size'][0]}:{_pic_h(book)}:0:0,"
-        f"scale={scaled_w}:{OUT_H}:flags=lanczos,crop={OUT_W}:{OUT_H}:x='{x_expr}':y=0,"
-        f"setsar=1,fps=30[m0];"
+        picture +
         f"{cap_chain}[m{len(captions)}]format=yuv420p[main];"
         f"[0:a]afade=t=in:d=0.15,afade=t=out:st={dur - 0.35:.2f}:d=0.35[maina];"
         f"[1:v]split[c1][c2];"
