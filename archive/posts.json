@@ -3761,5 +3761,35 @@
     "image_path": "archive/images/zwb-promo-tea.jpg",
     "permalink_url": "",
     "status": "active"
+  },
+  {
+    "post_id": "ki-cover",
+    "message": "Meet King Irving! 👑 An ordinary king who dresses up as a Viking for the filming, plus a laughing Duckling with a camcorder. 🦆🎥\n\nA silly picture book where every single word ends in \"-ing\". Now out in paperback and hardback!\n\nhttps://memoriesfond.com/\n\n#KingIrving #PictureBooks #ChildrensBooks #KidsBooks #ReadAloud #MemoriesFond",
+    "created_time": "2026-11-30",
+    "post_months": null,
+    "post_day": null,
+    "image_path": "archive/images/ki-cover.jpg",
+    "permalink_url": "",
+    "status": "active"
+  },
+  {
+    "post_id": "ki-juggling-pudding",
+    "message": "Viking King Irving juggling dripping pudding. 🍫🍮 What could possibly go wrong?\n\nEvery word in King Irving ends in \"-ing\". Can your little reader spot them all?\n\nhttps://memoriesfond.com/\n\n#KingIrving #PictureBooks #ChildrensBooks #KidsBooks #ReadAloud #MemoriesFond",
+    "created_time": "2026-11-30",
+    "post_months": null,
+    "post_day": null,
+    "image_path": "archive/images/ki-juggling-pudding.jpg",
+    "permalink_url": "",
+    "status": "active"
+  },
+  {
+    "post_id": "ki-dripping-duckling",
+    "message": "Dripping Duckling. 🦆🍫 Well, that's what happens when you film too close to a juggling Viking!\n\nFrom King Irving, the picture book where every word ends in \"-ing\".\n\nhttps://memoriesfond.com/\n\n#KingIrving #PictureBooks #ChildrensBooks #KidsBooks #ReadAloud #MemoriesFond",
+    "created_time": "2026-11-30",
+    "post_months": null,
+    "post_day": null,
+    "image_path": "archive/images/ki-dripping-duckling.jpg",
+    "permalink_url": "",
+    "status": "active"
   }
 ]
